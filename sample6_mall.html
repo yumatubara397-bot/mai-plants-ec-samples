@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAI. Plants ｜ 多肉植物モール（Sample6 大型モール型）</title>
+<style>
+  :root{
+    --mint:#2fb9a4; --mint-d:#1a9683; --pink:#e60050; --red:#e60050; --orange:#ff7a00;
+    --ink:#2b2b2b; --gray:#767676; --line:#e2e2e2; --bg:#f2f4f3; --star:#ff9500; --point:#bf0000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);
+    line-height:1.6;font-size:13px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+
+  /* top util */
+  .util{background:#fff;border-bottom:1px solid var(--line);font-size:11.5px}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;height:32px;color:var(--gray)}
+  .util .r{display:flex;gap:14px}.util a:hover{color:var(--mint-d)}
+
+  /* header */
+  header{background:var(--mint);position:sticky;top:0;z-index:50}
+  .hbar{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:20px;white-space:nowrap}
+  .logo .m{width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:19px}
+  .search{flex:1;display:flex;background:#fff;border-radius:4px;overflow:hidden;max-width:640px}
+  .search select{border:none;border-right:1px solid var(--line);padding:0 8px;font-size:12px;outline:none;background:#f7f7f7}
+  .search input{flex:1;border:none;padding:11px 14px;outline:none;font-size:14px;font-family:inherit}
+  .search button{background:var(--pink);color:#fff;border:none;padding:0 24px;cursor:pointer;font-size:15px;font-weight:700}
+  .hbtns{display:flex;gap:8px;margin-left:auto}
+  .hbtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:4px;
+    padding:8px 12px;cursor:pointer;font-size:11.5px;font-family:inherit;text-align:center;position:relative}
+  .hbtn:hover{background:rgba(255,255,255,.3)}
+  .hbtn .cnt{position:absolute;top:-6px;right:-6px;background:var(--point);color:#fff;font-size:10px;font-weight:800;
+    min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 3px}
+  @media(max-width:760px){.search select{display:none}.hbtn span.t{display:none}}
+
+  /* sub nav */
+  .subnav{background:#fff;border-bottom:2px solid var(--mint)}
+  .subnav .wrap{display:flex;gap:2px;overflow-x:auto}
+  .subnav a{padding:10px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+  .subnav a:hover{color:var(--mint-d)}
+  .subnav a.hot{color:var(--pink)}
+
+  /* campaign strip */
+  .strip{background:var(--point);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px;overflow:hidden}
+  .strip .in{display:inline-block;white-space:nowrap;animation:mv 18s linear infinite}
+  @keyframes mv{from{transform:translateX(30%)}to{transform:translateX(-60%)}}
+
+  /* layout */
+  .main{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:14px 0}
+  @media(max-width:860px){.main{grid-template-columns:1fr}.side{display:none}}
+  .side{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:max-content}
+  .side h3{background:var(--mint);color:#fff;padding:10px 14px;font-size:13px}
+  .side ul{list-style:none}
+  .side li a{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .side li a:hover{background:var(--mint-l,#eef7f5);color:var(--mint-d)}
+  .side .cnt{color:var(--gray);font-size:11px}
+  .side .banner{margin:14px;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border-radius:6px;
+    padding:16px;text-align:center;font-weight:800}
+  .side .banner small{display:block;font-weight:500;font-size:11px;margin-top:4px;opacity:.9}
+
+  /* content */
+  .content{min-width:0}
+  /* main visual */
+  .mv{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px}
+  @media(max-width:600px){.mv{grid-template-columns:1fr}}
+  .mv-big{background:linear-gradient(120deg,var(--mint),#7fe0d0);border-radius:8px;padding:30px;color:#fff;position:relative;overflow:hidden;min-height:180px}
+  .mv-big .tag{display:inline-block;background:var(--point);font-weight:800;padding:4px 12px;border-radius:3px;font-size:12px;margin-bottom:10px}
+  .mv-big h2{font-size:26px;line-height:1.4;text-shadow:1px 2px 3px rgba(0,0,0,.15)}
+  .mv-big p{margin-top:8px;font-size:13px;opacity:.95}
+  .mv-big .e{position:absolute;right:14px;bottom:-6px;font-size:100px;opacity:.9}
+  .mv-side{display:grid;gap:10px}
+  .mv-s{border-radius:8px;padding:16px;color:#fff;font-weight:800;display:flex;align-items:center;gap:10px}
+  .mv-s .e{font-size:34px}
+  .mv-s.o{background:var(--orange)}.mv-s.p{background:var(--pink)}
+  .mv-s small{display:block;font-weight:500;font-size:11px;opacity:.9;margin-top:2px}
+
+  /* section head */
+  .sh{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);
+    border-radius:6px 6px 0 0;padding:11px 14px;border-bottom:2px solid var(--mint)}
+  .sh h2{font-size:16px;display:flex;align-items:center;gap:8px}
+  .sh h2 .ic{color:var(--mint)}
+  .sh .more{font-size:12px;color:var(--mint-d);font-weight:700}
+  .box{background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;padding:14px;margin-bottom:16px}
+
+  /* ranking horizontal */
+  .rankrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+  .rankitem{flex:0 0 150px;border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#fff}
+  .rankitem:hover{box-shadow:0 4px 12px rgba(0,0,0,.1)}
+  .rankitem .rk{position:absolute;top:0;left:0;width:26px;height:26px;background:var(--star);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:13px;z-index:2}
+  .rankitem .rk.n1{background:#d4af37}.rankitem .rk.n2{background:#9aa}.rankitem .rk.n3{background:#c96}
+  .rankitem .ph{aspect-ratio:1;display:grid;place-items:center;font-size:50px;background:#f0f9f7}
+  .rankitem .bd{padding:8px}
+  .rankitem h4{font-size:12px;font-weight:700;height:32px;overflow:hidden;line-height:1.35}
+  .rankitem .pr{color:var(--point);font-weight:800;font-size:16px;margin-top:2px}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;position:relative;cursor:pointer;transition:.15s}
+  .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .card .ph{aspect-ratio:1;display:grid;place-items:center;font-size:58px;background:#f0f9f7;position:relative}
+  .card .labels{position:absolute;top:6px;left:6px;display:flex;flex-direction:column;gap:3px}
+  .lb{color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:3px}
+  .lb.sale{background:var(--point)}.lb.free{background:var(--mint-d)}.lb.new{background:var(--orange)}
+  .card .bd{padding:9px}
+  .card h4{font-size:12.5px;font-weight:700;height:50px;overflow:hidden;line-height:1.4}
+  .stars{color:var(--star);font-size:11px}.stars b{color:var(--gray);font-weight:400;font-size:10.5px;margin-left:3px}
+  .pl{margin-top:5px}
+  .was{color:var(--gray);text-decoration:line-through;font-size:11px}
+  .now{color:var(--point);font-weight:800;font-size:19px}.now small{font-size:10px;color:var(--ink);font-weight:500}
+  .pt{background:#fff3f3;color:var(--point);font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:3px;display:inline-block;margin-top:4px}
+  .ship{font-size:10.5px;color:var(--mint-d);font-weight:700;margin-top:3px}
+  .cbtn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:4px;padding:8px;font-weight:800;
+    cursor:pointer;margin-top:7px;font-family:inherit;font-size:12px}
+  .cbtn:hover{background:#e66d00}
+
+  /* guide banner grid */
+  .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:820px){.guide{grid-template-columns:1fr}}
+  .gcard{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff;display:flex;gap:12px;align-items:flex-start}
+  .gcard .e{font-size:30px}
+  .gcard h4{font-size:14px;margin-bottom:4px}
+  .gcard p{font-size:12px;color:var(--gray)}
+  .type-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tt{border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:12.5px}
+  .tt.on{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .tpanel{display:none}.tpanel.on{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:820px){.tpanel.on{grid-template-columns:1fr}}
+
+  /* review summary */
+  .revsum{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .revbig{text-align:center}
+  .revbig .n{font-size:44px;font-weight:800;color:var(--star);line-height:1}
+  .revbig .s{color:var(--star);font-size:16px}
+  .revbig small{color:var(--gray);display:block}
+  .revlist{flex:1;min-width:240px}
+  .rl{border-bottom:1px dashed var(--line);padding:8px 0;font-size:12.5px}
+  .rl .st{color:var(--star);font-size:11px}
+  .rl .who{color:var(--gray);font-size:11px}
+
+  /* footer */
+  footer{background:#fff;border-top:3px solid var(--mint);margin-top:16px;padding:30px 0 20px}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+  .fgrid h5{font-size:12.5px;margin-bottom:10px;color:var(--mint-d)}
+  .fgrid a{display:block;font-size:11.5px;color:var(--gray);padding:3px 0}.fgrid a:hover{color:var(--mint-d)}
+  .flogo{font-weight:800;font-size:18px;color:var(--mint-d);margin-bottom:8px}
+  .fcomp{font-size:11px;color:var(--gray);line-height:1.9}
+  .fbot{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;text-align:center;font-size:11px;color:var(--gray)}
+
+  /* AI widget */
+  .fab{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--pink);color:#fff;border:none;border-radius:8px;
+    padding:11px 16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px;box-shadow:0 8px 22px rgba(230,0,80,.4);
+    display:flex;align-items:center;gap:6px}
+  .chat{position:fixed;right:16px;bottom:16px;z-index:90;width:360px;max-width:calc(100vw - 20px);height:540px;
+    max-height:calc(100vh - 32px);background:#fff;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.28);
+    display:none;flex-direction:column;overflow:hidden}
+  .chat.open{display:flex}
+  .chead{background:var(--mint);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:9px}
+  .chead .av{width:36px;height:36px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:18px}
+  .chead b{font-size:13.5px}.chead small{display:block;font-size:10.5px;opacity:.9}
+  .chead .x{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer}
+  .cbody{flex:1;overflow-y:auto;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+  .m{max-width:84%;padding:10px 13px;border-radius:10px;font-size:13px;line-height:1.65;white-space:pre-wrap}
+  .m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+  .m.user{background:var(--mint);color:#fff;align-self:flex-end}
+  .cquick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px;background:var(--bg)}
+  .cquick button{background:#fff;border:1px solid var(--mint);color:var(--mint-d);border-radius:999px;padding:6px 10px;
+    font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .cform{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}
+  .cform input{flex:1;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:13px;outline:none;font-family:inherit}
+  .cform button{background:var(--mint);border:none;color:#fff;border-radius:6px;padding:0 15px;cursor:pointer;font-size:15px}
+  .typ{align-self:flex-start;display:flex;gap:4px;padding:10px 13px}
+  .typ i{width:7px;height:7px;border-radius:50%;background:#c8d2d0;animation:bl 1.2s infinite}
+  .typ i:nth-child(2){animation-delay:.2s}.typ i:nth-child(3){animation-delay:.4s}
+  @keyframes bl{50%{opacity:.3}}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);z-index:100;background:var(--ink);
+    color:#fff;padding:11px 22px;border-radius:6px;font-size:12.5px;font-weight:700;transition:.35s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <div class="l">🌵 多肉植物専門モール ｜ 平日15時まで当日発送</div>
+    <div class="r"><a href="#">ヘルプ</a><a href="#">会員登録</a><a href="#">ログイン</a><a href="#">注文履歴</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hbar">
+    <a href="#" class="logo"><span class="m">🌵</span>MAI. Plants</a>
+    <form class="search" onsubmit="toast('検索はサンプルのため動作しません');return false;">
+      <select><option>すべて</option><option>多肉植物</option><option>鉢・雑貨</option><option>土・肥料</option></select>
+      <input placeholder="キーワードで探す（例：エケベリア 初心者）">
+      <button type="submit">🔍 検索</button>
+    </form>
+    <div class="hbtns">
+      <button class="hbtn" onclick="toast('お気に入り（サンプル）')">♡<br><span class="t">お気に入り</span></button>
+      <button class="hbtn" onclick="openCart()">🛒<br><span class="t">カート</span><span class="cnt" id="cc">0</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav">
+  <div class="wrap">
+    <a href="#shop">🏆 ランキング</a>
+    <a href="#shop">🌱 初心者向け</a>
+    <a href="#shop">エケベリア</a>
+    <a href="#shop">セダム</a>
+    <a href="#shop">ハオルチア</a>
+    <a href="#shop">レア種</a>
+    <a href="#shop">鉢・雑貨</a>
+    <a href="#shop" class="hot">🔥 タイムセール</a>
+    <a href="#guide">📖 育て方ガイド</a>
+  </div>
+</nav>
+
+<div class="strip"><span class="in">🎉 スーパーSALE開催中！人気多肉が最大30%OFF ＋ エントリーでポイント5倍 ＋ 3,000円以上送料無料 🎉 新規会員登録で500ポイントプレゼント中！</span></div>
+
+<div class="wrap main">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <h3>カテゴリから探す</h3>
+    <ul>
+      <li><a href="#shop">初心者向け<span class="cnt">42</span></a></li>
+      <li><a href="#shop">エケベリア<span class="cnt">68</span></a></li>
+      <li><a href="#shop">セダム<span class="cnt">35</span></a></li>
+      <li><a href="#shop">ハオルチア<span class="cnt">21</span></a></li>
+      <li><a href="#shop">カランコエ<span class="cnt">18</span></a></li>
+      <li><a href="#shop">リトープス<span class="cnt">14</span></a></li>
+      <li><a href="#shop">レア・希少種<span class="cnt">9</span></a></li>
+      <li><a href="#shop">ギフトセット<span class="cnt">12</span></a></li>
+      <li><a href="#shop">鉢・プランター<span class="cnt">30</span></a></li>
+      <li><a href="#shop">土・肥料<span class="cnt">16</span></a></li>
+    </ul>
+    <div class="banner">🔥 タイムセール<small>本日23:59まで<br>最大30%OFF</small></div>
+    <div class="banner" style="background:linear-gradient(135deg,var(--mint),var(--mint-d))">🤖 AI相談<small>育て方のお悩みを<br>24時間サポート</small></div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <!-- main visual -->
+    <div class="mv">
+      <div class="mv-big">
+        <span class="tag">SUPER SALE</span>
+        <h2>多肉スーパーSALE<br>最大<span style="font-size:34px">30%</span>OFF</h2>
+        <p>人気の多肉植物がお買い得！ポイント5倍・送料無料も</p>
+        <div class="e">🪴</div>
+      </div>
+      <div class="mv-side">
+        <div class="mv-s o"><span class="e">🎁</span><div>はじめての多肉セット<small>3種＋鉢＋ガイド ¥2,480</small></div></div>
+        <div class="mv-s p"><span class="e">🤖</span><div>AI育て方相談<small>お悩み24時間サポート</small></div></div>
+      </div>
+    </div>
+
+    <!-- ranking -->
+    <div class="sh"><h2><span class="ic">🏆</span>リアルタイム人気ランキング</h2><a href="#" class="more">ランキングをもっと見る →</a></div>
+    <div class="box">
+      <div class="rankrow" id="rankrow"></div>
+    </div>
+
+    <!-- product grid -->
+    <div class="sh" id="shop"><h2><span class="ic">🌿</span>多肉植物 商品一覧</h2><a href="#" class="more">全120件を見る →</a></div>
+    <div class="box">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <!-- guide -->
+    <div class="sh" id="guide"><h2><span class="ic">📖</span>多肉植物 育て方ガイド</h2></div>
+    <div class="box">
+      <div class="type-tabs">
+        <button class="tt on" data-t="care">育て方・豆知識</button>
+        <button class="tt" data-t="types">種類のちがい</button>
+      </div>
+      <div class="tpanel on" id="tp-care">
+        <div class="gcard"><span class="e">💧</span><div><h4>水やりは乾いてから</h4><p>土が完全に乾いて2〜3日後にたっぷり。受け皿の水は捨てて。失敗の多くは水のやりすぎです。</p></div></div>
+        <div class="gcard"><span class="e">☀️</span><div><h4>明るく風通しよく</h4><p>レースカーテン越しの窓辺がベスト。真夏の直射は葉焼けのもと。風通しが病害虫を防ぎます。</p></div></div>
+        <div class="gcard"><span class="e">🍂</span><div><h4>紅葉を楽しむ</h4><p>秋冬の寒暖差・日光・水控えめで葉先が赤やピンクに。多肉栽培の醍醐味です。</p></div></div>
+        <div class="gcard"><span class="e">🌱</span><div><h4>葉挿しで増やす</h4><p>とれた葉を土に置くだけで数週間後に発芽。セダムやグラプトが簡単です。</p></div></div>
+        <div class="gcard"><span class="e">🪴</span><div><h4>鉢と土えらび</h4><p>底穴のある鉢＋水はけの良い専用土が基本。根が回ったら春秋に植え替えを。</p></div></div>
+        <div class="gcard"><span class="e">🐛</span><div><h4>徒長・虫に注意</h4><p>ひょろ伸びは光不足のサイン。白いフワフワはカイガラムシ。早めの対処を。</p></div></div>
+      </div>
+      <div class="tpanel" id="tp-types">
+        <div class="gcard"><span class="e">🌸</span><div><h4>春秋型（初心者向き）</h4><p>エケベリア・セダム・グラプトなど。過ごしやすい春と秋に成長。最も育てやすい仲間です。</p></div></div>
+        <div class="gcard"><span class="e">☀️</span><div><h4>夏型</h4><p>アガベ・カランコエ・アロエなど。暑さに強く、日光を好みます。冬は水を控えめに。</p></div></div>
+        <div class="gcard"><span class="e">❄️</span><div><h4>冬型</h4><p>リトープス・コノフィツムなど。涼しい季節に成長。夏は休眠する個性派です。</p></div></div>
+      </div>
+    </div>
+
+    <!-- reviews -->
+    <div class="sh"><h2><span class="ic">⭐</span>みんなのレビュー</h2><a href="#" class="more">レビュー一覧 →</a></div>
+    <div class="box">
+      <div class="revsum">
+        <div class="revbig"><div class="n">4.9</div><div class="s">★★★★★</div><small>1,284件のレビュー</small></div>
+        <div class="revlist">
+          <div class="rl"><span class="st">★★★★★</span> 梱包が丁寧で株も元気！ガイドも分かりやすい <span class="who">— 30代女性</span></div>
+          <div class="rl"><span class="st">★★★★★</span> AI相談で水やりを教わり、枯らさず紅葉まで <span class="who">— 20代女性</span></div>
+          <div class="rl"><span class="st">★★★★☆</span> はじめてセット大満足。ミニ鉢もかわいい <span class="who">— 40代女性</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="flogo">🌵 MAI. Plants</div>
+        <div class="fcomp">多肉植物専門オンラインモール<br>販売業者：MAI. Plants（plants farm）<br>所在地：〒000-0000 ○○県○○市○○<br>Mail：support@example.com／平日10:00〜17:00</div>
+      </div>
+      <div><h5>ショッピング</h5><a href="#shop">ランキング</a><a href="#shop">初心者向け</a><a href="#shop">レア種</a><a href="#shop">タイムセール</a></div>
+      <div><h5>ガイド</h5><a href="#guide">育て方</a><a href="#guide">種類のちがい</a><a href="#">AI相談</a><a href="#">よくある質問</a></div>
+      <div><h5>ご利用案内</h5><a href="#">ご利用ガイド</a><a href="#">送料・配送</a><a href="#">返品・交換</a><a href="#">特定商取引法に基づく表記</a></div>
+    </div>
+    <div class="fbot">© 2026 MAI. Plants – plants farm.｜このサイトはデザインサンプルです。</div>
+  </div>
+</footer>
+
+<!-- AI -->
+<button class="fab" id="fab" onclick="openChat()">🤖 AIに相談</button>
+<div class="chat" id="chat">
+  <div class="chead"><div class="av">🌵</div><div><b>MAI. サポートAI</b><small>育て方・お買い物相談</small></div><button class="x" onclick="closeChat()">×</button></div>
+  <div class="cbody" id="cbody"></div>
+  <div class="cquick" id="cquick"></div>
+  <form class="cform" id="cform"><input id="cinput" placeholder="お悩み・ご質問を入力…" autocomplete="off"><button type="submit">➤</button></form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+  {n:"エケベリア ローラ 選抜苗",cat:"エケベリア",emoji:"🌹",price:1280,was:1600,star:5,rev:328,labels:["sale","free"]},
+  {n:"セダム 虹の玉 3号ポット",cat:"セダム",emoji:"🍒",price:680,was:850,star:5,rev:412,labels:["sale"]},
+  {n:"はじめての多肉セット（3種＋鉢＋ガイド）",cat:"セット",emoji:"🎁",price:2480,was:3200,star:5,rev:256,labels:["sale","free"]},
+  {n:"グラプトペタルム 朧月",cat:"グラプト",emoji:"🌙",price:780,was:0,star:4,rev:189,labels:["new"]},
+  {n:"火祭り 紅葉株",cat:"クラッスラ",emoji:"🔥",price:880,was:0,star:4,rev:97,labels:[]},
+  {n:"月兎耳 もふもふ苗",cat:"カランコエ",emoji:"🐰",price:980,was:1200,star:5,rev:143,labels:["sale"]},
+  {n:"ハオルチア 玉扇 レア",cat:"ハオルチア",emoji:"🪟",price:2480,was:0,star:4,rev:64,labels:["new"]},
+  {n:"リトープス アソート 数種",cat:"リトープス",emoji:"🪨",price:1580,was:1980,star:5,rev:88,labels:["sale"]},
+  {n:"熊童子 赤爪",cat:"コチレドン",emoji:"🐻",price:1180,was:0,star:4,rev:72,labels:[]},
+  {n:"パステルミニ鉢 3個セット",cat:"鉢・雑貨",emoji:"🪴",price:990,was:0,star:5,rev:210,labels:["free"]},
+  {n:"多肉用ブレンド培養土 2L",cat:"土・肥料",emoji:"🟫",price:750,was:0,star:5,rev:301,labels:[]},
+  {n:"碧魚連 希少コレクター株",cat:"レア種",emoji:"💎",price:1980,was:0,star:5,rev:41,labels:["new"]},
+];
+const RANK=[...PRODUCTS].sort((a,b)=>b.rev-a.rev).slice(0,8);
+let cart=0;
+
+// ranking
+const rankrow=document.getElementById('rankrow');
+RANK.forEach((p,i)=>{
+  rankrow.insertAdjacentHTML('beforeend',`
+    <div class="rankitem" onclick="addCart(event)">
+      <span class="rk ${i<3?'n'+(i+1):''}">${i+1}</span>
+      <div class="ph">${p.emoji}</div>
+      <div class="bd"><h4>${p.n}</h4><div class="pr">¥${p.price.toLocaleString()}</div></div>
+    </div>`);
+});
+
+// grid
+const LBTXT={sale:'SALE',free:'送料無料',new:'NEW'};
+const grid=document.getElementById('grid');
+PRODUCTS.forEach(p=>{
+  const off=p.was?Math.round((1-p.price/p.was)*100):0;
+  const stars='★★★★★'.slice(0,p.star)+'☆☆☆☆☆'.slice(0,5-p.star);
+  const labels=p.labels.map(l=>`<span class="lb ${l}">${off&&l==='sale'?off+'%OFF':LBTXT[l]}</span>`).join('');
+  grid.insertAdjacentHTML('beforeend',`
+    <div class="card">
+      <div class="ph"><div class="labels">${labels}</div>${p.emoji}</div>
+      <div class="bd">
+        <h4>${p.n}</h4>
+        <div class="stars">${stars}<b>(${p.rev})</b></div>
+        <div class="pl">${p.was?`<span class="was">¥${p.was.toLocaleString()}</span> `:''}<span class="now">¥${p.price.toLocaleString()}<small>税込</small></span></div>
+        <span class="pt">P ${Math.floor(p.price/100)}pt</span>
+        ${p.labels.includes('free')?'<div class="ship">🚚 送料無料</div>':'<div class="ship" style="color:var(--gray)">3,000円以上で送料無料</div>'}
+        <button class="cbtn" onclick="addCart(event)">🛒 カートに入れる</button>
+      </div>
+    </div>`);
+});
+function addCart(e){e.stopPropagation();cart++;cc.textContent=cart;toast('カートに追加しました 🛒');}
+function openCart(){toast(cart?`カートに ${cart}点 入っています`:'カートは空です 🌱');}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000);}
+
+// tabs
+document.querySelectorAll('.tt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.tpanel').forEach(x=>x.classList.remove('on'));
+  document.getElementById('tp-'+b.dataset.t).classList.add('on');
+}));
+
+// AI
+const cbody=document.getElementById('cbody'),cinput=document.getElementById('cinput');
+const QUICKS=["初心者におすすめは？","水やりの頻度は？","元気がない…","紅葉させたい","送料・ポイントは？"];
+let greeted=false;
+function openChat(){chat.classList.add('open');fab.style.display='none';
+  if(!greeted){greeted=true;document.getElementById('cquick').innerHTML=QUICKS.map(q=>`<button onclick="ask('${q}')">${q}</button>`).join('');
+    addM("MAI. Plants サポートAIです🌵\n育て方のお悩みからお買い物のご相談まで、お気軽にどうぞ。下のボタンからもお選びいただけます。",'bot');}
+  setTimeout(()=>cinput.focus(),200);}
+function closeChat(){chat.classList.remove('open');fab.style.display='flex';}
+function addM(t,who){cbody.insertAdjacentHTML('beforeend',`<div class="m ${who}">${t}</div>`);cbody.scrollTop=cbody.scrollHeight;}
+function ask(q){cinput.value=q;send();}
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();send();});
+function send(){const q=cinput.value.trim();if(!q)return;addM(q,'user');cinput.value='';
+  const t=document.createElement('div');t.className='typ';t.innerHTML='<i></i><i></i><i></i>';cbody.appendChild(t);cbody.scrollTop=cbody.scrollHeight;
+  setTimeout(()=>{t.remove();addM(reply(q),'bot');},700+Math.random()*400);}
+function reply(q){
+  if(/おすすめ|初心者|はじめ|何から|どれ/.test(q))return "初心者の方には『セダム 虹の玉』『グラプト 朧月』『エケベリア ローラ』がおすすめです🌱\n丈夫で育てやすく、いまSALE中の商品も。迷われたら『はじめての多肉セット』(¥2,480)が安心です。";
+  if(/水|みず|やり|頻度|あげ/.test(q))return "水やりは『土が完全に乾いてから2〜3日後にたっぷり』が基本です💧\n春秋は10日〜2週に1回、真夏・真冬は月1回ほど控えめに。受け皿の水は必ずお捨てください。";
+  if(/元気|しわ|しなび|枯れ|弱|ぶよ|溶け|黄|心配/.test(q))return "葉の状態を教えてください🌿\n・シワシワ→水不足。たっぷりお水を。\n・透明でブヨブヨ→水のやりすぎ。土を乾かして。\n・下葉のみ枯れる→自然な代謝なら心配ありません。";
+  if(/紅葉|色|赤|ピンク|発色/.test(q))return "紅葉のコツは『寒暖差・強い日光・水控えめ』の3つ🍂\n秋以降、日当たりの良い場所で水を減らすと葉先が赤やピンクに。エケベリアや虹の玉が特にきれいです。";
+  if(/送料|ポイント|会員|クーポン|セール|配送|届|発送/.test(q))return "送料は全国一律¥500、3,000円以上で無料です🚚\nただいまスーパーSALE中でポイント5倍＋新規会員登録で500ポイント進呈中。平日15時までのご注文で当日発送します。";
+  if(/虫|むし|カイガラ|わた|白|徒長|ひょろ/.test(q))return "白いフワフワはカイガラムシの可能性が🐛\n綿棒やピンセットで取り除き、風通しを良くしてください。ひょろ伸びる徒長は光不足のサインですので明るい場所へ。";
+  if(/こんにち|よろ|hello|hi|ありがと/.test(q))return "こんにちは🌵 多肉のことも、お買い物のことも何でもお尋ねください。丁寧にご案内します。";
+  return "ご質問ありがとうございます🌿\nもう少しくわしく教えていただけますか？（葉の状態・置き場所・水やりの頻度・ご注文内容など）\n\n※本サンプルはキーワード応答です。本番ではClaude APIと連携し、写真診断や自然な対話が可能になります。";
+}
+</script>
+</body>
+</html>

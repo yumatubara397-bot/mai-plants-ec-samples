@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAI. Plants ｜ 多肉植物農園（Sample5 企業ブランド・コーポレート）</title>
+<style>
+  :root{
+    --green:#1f5c50; --green-d:#153f37; --mint:#3fc9b4; --mint-l:#eef7f4; --gold:#c9a84a;
+    --pink:#ff2d84; --ink:#26302e; --gray:#6f7b78; --line:#e3e9e7; --paper:#fbfcfb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink);background:var(--paper);
+    line-height:1.9;font-size:15px;-webkit-font-smoothing:antialiased}
+  .sans{font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+  /* header */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,252,251,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .m{width:44px;height:44px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}
+  .brand b{font-size:21px;letter-spacing:.06em;display:block}
+  .brand small{font-family:"Hiragino Sans",sans-serif;font-size:10px;letter-spacing:.25em;color:var(--gray)}
+  .menu{display:flex;gap:32px;font-family:"Hiragino Sans",sans-serif;font-size:13px;letter-spacing:.08em;font-weight:600}
+  .menu a{color:var(--ink);position:relative;padding:6px 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+  .menu a:hover::after{width:100%}
+  .cta{font-family:"Hiragino Sans",sans-serif;background:var(--green);color:#fff;font-size:13px;font-weight:700;
+    padding:11px 22px;border-radius:2px;letter-spacing:.05em}
+  .cta:hover{background:var(--green-d)}
+  @media(max-width:860px){.menu{display:none}}
+
+  /* hero */
+  .hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    background:linear-gradient(rgba(21,63,55,.72),rgba(21,63,55,.72)),
+      radial-gradient(circle at 30% 40%,#2f7a6b,#153f37);color:#fff;padding:120px 0 60px}
+  .hero .deco{position:absolute;font-size:340px;right:-40px;bottom:-80px;opacity:.08;user-select:none}
+  .hero .inner{max-width:640px;position:relative;z-index:2}
+  .hero .eyebrow{font-family:"Hiragino Sans",sans-serif;font-size:12px;letter-spacing:.35em;color:var(--gold);margin-bottom:26px}
+  .hero h1{font-size:52px;line-height:1.5;font-weight:500;letter-spacing:.04em}
+  .hero h1 .l{color:var(--gold)}
+  .hero p{font-family:"Hiragino Sans",sans-serif;font-size:15px;line-height:2.1;margin:26px 0 36px;opacity:.92;max-width:520px}
+  .hero .btns{display:flex;gap:16px;flex-wrap:wrap}
+  .btn-g{font-family:"Hiragino Sans",sans-serif;background:var(--gold);color:var(--green-d);font-weight:700;
+    padding:15px 32px;border-radius:2px;font-size:14px;cursor:pointer;border:none}
+  .btn-o{font-family:"Hiragino Sans",sans-serif;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);
+    padding:15px 32px;border-radius:2px;font-size:14px;cursor:pointer}
+  .btn-o:hover{background:rgba(255,255,255,.1)}
+  @media(max-width:600px){.hero h1{font-size:34px}}
+
+  /* stat band */
+  .stats{background:var(--green-d);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:36px 28px;text-align:center}
+  @media(max-width:680px){.stats .wrap{grid-template-columns:1fr 1fr}}
+  .stat b{font-size:36px;color:var(--gold);display:block;font-weight:500}
+  .stat span{font-family:"Hiragino Sans",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.85}
+
+  /* section base */
+  .sec{padding:100px 0}
+  .lead{text-align:center;margin-bottom:56px}
+  .lead .k{font-family:"Hiragino Sans",sans-serif;font-size:12px;letter-spacing:.35em;color:var(--gold);margin-bottom:14px}
+  .lead h2{font-size:34px;font-weight:500;letter-spacing:.06em}
+  .lead .en{font-family:"Hiragino Sans",sans-serif;font-size:12px;letter-spacing:.3em;color:var(--gray);margin-top:8px}
+  .lead p{font-family:"Hiragino Sans",sans-serif;color:var(--gray);font-size:14px;margin-top:14px;max-width:600px;margin-inline:auto}
+
+  /* story */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  @media(max-width:820px){.story{grid-template-columns:1fr;gap:34px}}
+  .story-img{aspect-ratio:4/3;background:linear-gradient(135deg,var(--mint-l),#d9efe9);border-radius:4px;
+    display:grid;place-items:center;font-size:130px;box-shadow:0 30px 60px rgba(21,63,55,.12)}
+  .story h3{font-size:28px;font-weight:500;line-height:1.7;margin-bottom:20px}
+  .story p{font-family:"Hiragino Sans",sans-serif;color:var(--gray);font-size:14px;margin-bottom:16px}
+  .story .sign{font-size:18px;color:var(--green);margin-top:10px}
+
+  /* value */
+  .value-sec{background:var(--mint-l)}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  @media(max-width:820px){.values{grid-template-columns:1fr}}
+  .value{background:#fff;padding:40px 30px;text-align:center;border-top:2px solid var(--gold)}
+  .value .num{font-family:"Hiragino Sans",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .value .e{font-size:48px;margin:14px 0}
+  .value h4{font-size:20px;font-weight:500;margin-bottom:12px}
+  .value p{font-family:"Hiragino Sans",sans-serif;color:var(--gray);font-size:13.5px}
+
+  /* products */
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  @media(max-width:820px){.pgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+  .pcard{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.25s;cursor:pointer}
+  .pcard:hover{box-shadow:0 20px 40px rgba(21,63,55,.1)}
+  .pcard .pi{aspect-ratio:1;background:var(--mint-l);display:grid;place-items:center;font-size:80px;transition:.4s}
+  .pcard:hover .pi{transform:scale(1.05)}
+  .pcard .pb{padding:24px}
+  .pcard .pc{font-family:"Hiragino Sans",sans-serif;font-size:11px;letter-spacing:.15em;color:var(--gold)}
+  .pcard h4{font-size:19px;font-weight:500;margin:6px 0 8px}
+  .pcard .pd{font-family:"Hiragino Sans",sans-serif;font-size:12.5px;color:var(--gray);min-height:42px}
+  .pcard .pf{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .pcard .pp{font-size:22px}
+  .pcard .padd{font-family:"Hiragino Sans",sans-serif;background:var(--green);color:#fff;border:none;font-size:12px;
+    font-weight:700;padding:10px 18px;border-radius:2px;cursor:pointer}
+  .pcard .padd:hover{background:var(--green-d)}
+
+  /* types */
+  .types-sec{background:var(--green);color:#fff}
+  .types-sec .lead h2{color:#fff}.types-sec .lead p{color:rgba(255,255,255,.8)}
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15)}
+  @media(max-width:820px){.types{grid-template-columns:1fr}}
+  .tp{background:var(--green);padding:40px 30px}
+  .tp .e{font-size:44px}
+  .tp h4{font-size:24px;font-weight:500;margin:12px 0 4px}
+  .tp .s{font-family:"Hiragino Sans",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:16px}
+  .tp ul{list-style:none;font-family:"Hiragino Sans",sans-serif;font-size:13px}
+  .tp li{padding:6px 0 6px 20px;position:relative;opacity:.9}
+  .tp li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+
+  /* care */
+  .care{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  @media(max-width:680px){.care{grid-template-columns:1fr}}
+  .ci{padding:34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:22px}
+  .ci .e{font-size:34px}
+  .ci h4{font-size:19px;font-weight:500;margin-bottom:8px}
+  .ci p{font-family:"Hiragino Sans",sans-serif;font-size:13.5px;color:var(--gray)}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa summary{list-style:none;cursor:pointer;padding:22px 10px;font-size:17px;display:flex;align-items:center;gap:14px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::before{content:"Q";font-family:"Hiragino Sans",sans-serif;color:var(--gold);font-weight:700;
+    width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+  .qa summary .arw{margin-left:auto;transition:.3s;color:var(--gray)}
+  .qa[open] summary .arw{transform:rotate(45deg)}
+  .qa .a{font-family:"Hiragino Sans",sans-serif;font-size:14px;color:var(--gray);padding:0 10px 24px 52px}
+
+  /* AI consult */
+  .consult{background:var(--green-d);color:#fff;padding:90px 0}
+  .cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  @media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:38px}}
+  .cgrid h2{font-size:34px;font-weight:500;line-height:1.6;margin-bottom:20px}
+  .cgrid h2 .l{color:var(--gold)}
+  .cgrid .p{font-family:"Hiragino Sans",sans-serif;font-size:14px;opacity:.9;margin-bottom:26px}
+  .cgrid ul{list-style:none;font-family:"Hiragino Sans",sans-serif;font-size:14px}
+  .cgrid li{padding:9px 0 9px 26px;position:relative;opacity:.92}
+  .cgrid li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+  .cbox{background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;height:520px;display:flex;flex-direction:column;
+    box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  .cbh{background:var(--green);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+  .cbh .av{width:42px;height:42px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:20px}
+  .cbh b{font-size:15px}.cbh small{font-family:"Hiragino Sans",sans-serif;display:block;font-size:11px;opacity:.85}
+  .cbb{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+  .m{max-width:82%;font-family:"Hiragino Sans",sans-serif;font-size:13.5px;line-height:1.75;padding:12px 16px;border-radius:3px;white-space:pre-wrap}
+  .m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-left:2px solid var(--gold)}
+  .m.user{background:var(--green);color:#fff;align-self:flex-end}
+  .cbq{display:flex;gap:7px;flex-wrap:wrap;padding:0 22px 12px;background:var(--paper)}
+  .cbq button{font-family:"Hiragino Sans",sans-serif;background:#fff;border:1px solid var(--line);font-size:12px;
+    padding:7px 12px;border-radius:2px;cursor:pointer}
+  .cbq button:hover{border-color:var(--green)}
+  .cbi{display:flex;border-top:1px solid var(--line)}
+  .cbi input{flex:1;border:none;padding:15px 20px;font-size:14px;outline:none;font-family:"Hiragino Sans",sans-serif}
+  .cbi button{background:var(--green);color:#fff;border:none;padding:0 24px;cursor:pointer;font-size:16px}
+  .typ{align-self:flex-start;display:flex;gap:5px;padding:12px 16px}
+  .typ i{width:7px;height:7px;border-radius:50%;background:#c8d2d0;animation:bl 1.2s infinite}
+  .typ i:nth-child(2){animation-delay:.2s}.typ i:nth-child(3){animation-delay:.4s}
+  @keyframes bl{50%{opacity:.3}}
+
+  /* footer */
+  footer{background:var(--ink);color:#b9c4c1;padding:70px 0 30px;font-family:"Hiragino Sans",sans-serif}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+  .fbrand{color:#fff;font-family:"Hiragino Mincho ProN",serif;font-size:22px;margin-bottom:14px}
+  .fgrid h5{color:#fff;font-size:12px;letter-spacing:.1em;margin-bottom:14px}
+  .fgrid a{display:block;font-size:12.5px;padding:5px 0;color:#9da8a5}.fgrid a:hover{color:#fff}
+  .fcomp{font-size:12px;line-height:2}
+  .fbot{border-top:1px solid #3a4744;margin-top:40px;padding-top:18px;font-size:11.5px;color:#7f8b88;text-align:center}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);z-index:100;
+    font-family:"Hiragino Sans",sans-serif;background:var(--green-d);color:#fff;padding:13px 26px;border-radius:2px;
+    font-size:13px;transition:.35s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="m">🌵</span><span><b>MAI. Plants</b><small>SUCCULENT FARM</small></span></a>
+    <nav class="menu">
+      <a href="#story">私たちについて</a>
+      <a href="#value">こだわり</a>
+      <a href="#shop">商品</a>
+      <a href="#types">種類</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a href="#consult" class="cta sans">オンライン相談</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="deco">🌵</div>
+  <div class="wrap">
+    <div class="inner">
+      <div class="eyebrow">SINCE 2026 — PLANTS FARM</div>
+      <h1>一鉢に、<span class="l">農園の誇り</span>を。<br>多肉植物のある暮らしへ。</h1>
+      <p>土づくりから丹精込めて育てた多肉植物を、農園から直接お届けします。ひとつひとつの株に宿る生命力を、あなたの毎日にそっと添えて。</p>
+      <div class="btns">
+        <button class="btn-g" onclick="go('#shop')">商品を見る</button>
+        <button class="btn-o" onclick="go('#consult')">育て方を相談する</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>120<span style="font-size:18px">種以上</span></b><span>取り扱い品種</span></div>
+    <div class="stat"><b>18<span style="font-size:18px">年</span></b><span>栽培のあゆみ</span></div>
+    <div class="stat"><b>4.9</b><span>お客様満足度</span></div>
+    <div class="stat"><b>98<span style="font-size:18px">%</span></b><span>元気にお届け</span></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="lead">
+      <div class="k">OUR STORY</div>
+      <h2>農園から、あなたへ</h2>
+      <div class="en">FROM OUR FARM TO YOUR HOME</div>
+    </div>
+    <div class="story">
+      <div class="story-img">🏡</div>
+      <div>
+        <h3>小さな鉢に宿る、<br>大きなよろこびを。</h3>
+        <p>私たち MAI. Plants は、多肉植物ひとすじの農園です。日当たりと風、水の一滴にまで気を配り、健やかで美しい株を育てています。</p>
+        <p>「はじめてでも枯らさずに育てられた」——そんなお声が、私たちの何よりの励みです。植物のある暮らしのよろこびを、より多くの方へお届けしたい。その想いで、一鉢ずつ心を込めています。</p>
+        <div class="sign sans">— MAI. Plants 農園主一同</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="sec value-sec" id="value">
+  <div class="wrap">
+    <div class="lead">
+      <div class="k">OUR COMMITMENT</div>
+      <h2>三つのこだわり</h2>
+    </div>
+    <div class="values">
+      <div class="value"><div class="num">01</div><div class="e">🌿</div><h4>農園直送の鮮度</h4><p>自社農園で育てた元気な株を、収穫後すぐに発送。中間を挟まないから、生き生きとした状態でお届けします。</p></div>
+      <div class="value"><div class="num">02</div><div class="e">📦</div><h4>職人の養生梱包</h4><p>輸送中の傷みを防ぐため、一株ずつ丁寧に固定。長年培った技術で、大切な多肉を安全にお届けします。</p></div>
+      <div class="value"><div class="num">03</div><div class="e">🤝</div><h4>お届け後の安心</h4><p>品種別の育て方ガイドを同梱。さらにAIによるオンライン相談で、その後のお世話まで手厚くサポートします。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="lead">
+      <div class="k">COLLECTION</div>
+      <h2>厳選の多肉植物</h2>
+      <p>農園主が自信を持ってお届けする、定番から希少種まで。</p>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="sec types-sec" id="types">
+  <div class="wrap">
+    <div class="lead">
+      <div class="k">TYPES</div>
+      <h2>多肉植物、三つの型</h2>
+      <p>生育する季節でおおきく三タイプ。型を知ることが、上手に育てる第一歩です。</p>
+    </div>
+    <div class="types">
+      <div class="tp"><div class="e">🌸</div><h4>春秋型</h4><div class="s">SPRING / AUTUMN</div>
+        <ul><li>エケベリア・セダム・グラプト</li><li>春と秋にぐんぐん成長</li><li>もっとも育てやすく初心者向き</li><li>真夏・真冬は休眠</li></ul></div>
+      <div class="tp"><div class="e">☀️</div><h4>夏型</h4><div class="s">SUMMER</div>
+        <ul><li>アガベ・カランコエ・アロエ</li><li>暑さに強くパワフル</li><li>日光を好む</li><li>冬は水を控えめに</li></ul></div>
+      <div class="tp"><div class="e">❄️</div><h4>冬型</h4><div class="s">WINTER</div>
+        <ul><li>リトープス・コノフィツム</li><li>涼しい季節に成長</li><li>夏はしっかり休眠</li><li>脱皮する個性派も</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="lead">
+      <div class="k">GROWING GUIDE</div>
+      <h2>育て方の基本と豆知識</h2>
+    </div>
+    <div class="care">
+      <div class="ci"><div class="e">💧</div><div><h4>水やりは乾いてから</h4><p>土が完全に乾いて2〜3日後にたっぷりと。失敗の多くは水のやりすぎです。受け皿の水は必ず捨て、迷ったらあげない、が正解。</p></div></div>
+      <div class="ci"><div class="e">☀️</div><div><h4>明るく風通しよく</h4><p>レースカーテン越しの窓辺がベスト。真夏の直射は葉焼けのもと。風通しは病害虫と徒長の最良の予防になります。</p></div></div>
+      <div class="ci"><div class="e">🍂</div><div><h4>紅葉を楽しむ</h4><p>秋から冬、寒暖差と日光、そして水控えめで葉先が赤やピンクに。これこそ多肉栽培の醍醐味です。</p></div></div>
+      <div class="ci"><div class="e">🌱</div><div><h4>葉挿しで増やす</h4><p>とれた葉を土に置くだけで、数週間後に赤ちゃん芽と根が。セダムやグラプトはとくに簡単です。</p></div></div>
+      <div class="ci"><div class="e">🪴</div><div><h4>鉢と土をえらぶ</h4><p>底穴のある鉢と、水はけの良い専用土が基本。根が回ったら春か秋に一回り大きな鉢へ植え替えを。</p></div></div>
+      <div class="ci"><div class="e">🐛</div><div><h4>徒長と虫に注意</h4><p>ひょろ長く伸びる徒長は光不足のサイン。白いフワフワはカイガラムシ。早めに対処し、風通しで予防を。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec value-sec" id="faq">
+  <div class="wrap">
+    <div class="lead"><div class="k">FAQ</div><h2>よくあるご質問</h2></div>
+    <div class="faq">
+      <details class="qa"><summary>多肉植物を育てたことがありません。大丈夫でしょうか？<span class="arw">＋</span></summary><div class="a">はい、ご安心ください。当農園では育てやすい品種を多数取り扱っており、品種別の育て方ガイドも同梱しています。AIオンライン相談もご利用いただけますので、はじめての方こそ「はじめての多肉セット」からお試しください。</div></details>
+      <details class="qa"><summary>どのくらいで届きますか？梱包は大丈夫ですか？<span class="arw">＋</span></summary><div class="a">平日15時までのご注文で当日発送、2〜4日でお届けします。輸送中に傷まないよう、一株ずつ丁寧に養生梱包しております。万一、到着時に不具合があった場合は交換対応いたします。</div></details>
+      <details class="qa"><summary>枯れてしまった場合の保証はありますか？<span class="arw">＋</span></summary><div class="a">到着後7日以内の不着・枯損については、写真をお送りいただければ交換または返金にて対応いたします。到着後のお世話については、AI相談やガイドを活用しながらぜひ長くお楽しみください。</div></details>
+      <details class="qa"><summary>ギフトとして送ることはできますか？<span class="arw">＋</span></summary><div class="a">はい、ラッピングとメッセージカードに対応しております（一部有料）。お誕生日や新築祝いなどのギフトにも多くご利用いただいています。ご注文時にご指定ください。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- AI CONSULT -->
+<section class="consult" id="consult">
+  <div class="wrap cgrid">
+    <div>
+      <div class="k sans" style="color:var(--gold);letter-spacing:.35em;font-size:12px;margin-bottom:18px">AI ONLINE CONSULTING</div>
+      <h2>育て方のお悩みを、<br><span class="l">AIがいつでも</span>ご相談。</h2>
+      <p class="p">農園の知見を学んだAIが、あなたの多肉のお悩みに24時間お答えします。症状の診断から、お住まいの環境に合った品種選びまで。</p>
+      <ul>
+        <li>葉の状態から原因を診断</li>
+        <li>環境に合った品種をご提案</li>
+        <li>季節ごとのお世話をご案内</li>
+        <li>ご注文・配送に関するご相談</li>
+      </ul>
+    </div>
+    <div class="cbox">
+      <div class="cbh"><div class="av">🌵</div><div><b>MAI. 農園コンシェルジュ</b><small>オンライン・お気軽にどうぞ</small></div></div>
+      <div class="cbb" id="cbb"></div>
+      <div class="cbq" id="cbq"></div>
+      <form class="cbi" id="cbi"><input id="cin" placeholder="お悩みをご記入ください…" autocomplete="off"><button type="submit">➤</button></form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">MAI. Plants</div>
+        <div class="fcomp">多肉植物農園・オンラインストア<br>販売業者：MAI. Plants（plants farm）<br>所在地：〒000-0000 ○○県○○市○○ 1-2-3<br>TEL：000-0000-0000（平日10:00〜17:00）<br>Mail：support@example.com</div>
+      </div>
+      <div><h5>ブランド</h5><a href="#story">私たちについて</a><a href="#value">こだわり</a><a href="#consult">AI相談</a></div>
+      <div><h5>商品</h5><a href="#shop">多肉植物</a><a href="#shop">ギフトセット</a><a href="#shop">鉢・雑貨</a><a href="#types">種類のちがい</a></div>
+      <div><h5>ご利用案内</h5><a href="#faq">よくある質問</a><a href="#">送料・配送</a><a href="#">返品・保証</a><a href="#">特定商取引法に基づく表記</a><a href="#">プライバシーポリシー</a></div>
+    </div>
+    <div class="fbot">© 2026 MAI. Plants – plants farm. All rights reserved.｜このサイトはデザインサンプルです。</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+  {n:"エケベリア ローラ",cat:"ECHEVERIA",emoji:"🌹",price:1280,d:"バラのようなロゼットが美しい、農園自慢の定番種。紅葉で桃色に。"},
+  {n:"セダム 虹の玉",cat:"SEDUM",emoji:"🍒",price:680,d:"秋に真っ赤に紅葉。丈夫で葉挿しも簡単、初心者に最適な一鉢。"},
+  {n:"ハオルチア 玉扇",cat:"HAWORTHIA",emoji:"🪟",price:2480,d:"半透明の窓が幻想的な希少種。室内の明るい日陰でじっくりと。"},
+  {n:"グラプト 朧月",cat:"GRAPTOPETALUM",emoji:"🌙",price:780,d:"とても丈夫で増えやすい強健種。はじめての方にもおすすめ。"},
+  {n:"リトープス 数種",cat:"LITHOPS",emoji:"🪨",price:1580,d:"石そっくりの冬型。脱皮を繰り返す、生きた宝石のような存在。"},
+  {n:"はじめての多肉セット",cat:"STARTER SET",emoji:"🎁",price:2480,d:"育てやすい3種＋ミニ鉢＋育て方ガイド。贈り物にも喜ばれます。"},
+];
+let cart=0;
+const pgrid=document.getElementById('pgrid');
+PRODUCTS.forEach(p=>{
+  pgrid.insertAdjacentHTML('beforeend',`
+    <div class="pcard">
+      <div class="pi">${p.emoji}</div>
+      <div class="pb">
+        <div class="pc">${p.cat}</div>
+        <h4>${p.n}</h4>
+        <div class="pd">${p.d}</div>
+        <div class="pf"><span class="pp">¥${p.price.toLocaleString()}</span><button class="padd" onclick="addCart(event)">カートに入れる</button></div>
+      </div>
+    </div>`);
+});
+function addCart(e){e.stopPropagation();cart++;toast('カートに追加しました');}
+function go(s){document.querySelector(s).scrollIntoView({behavior:'smooth'});}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2100);}
+
+// AI
+const cbb=document.getElementById('cbb'),cin=document.getElementById('cin');
+const QUICKS=["初心者におすすめは？","水やりの頻度は？","元気がありません","紅葉させたい","保証について"];
+document.getElementById('cbq').innerHTML=QUICKS.map(q=>`<button onclick="ask('${q}')">${q}</button>`).join('');
+addM("MAI. Plants 農園コンシェルジュでございます🌵\n多肉植物のお悩みを、農園の知見をもとにお答えします。どうぞお気軽にご相談ください。",'bot');
+function addM(t,who){cbb.insertAdjacentHTML('beforeend',`<div class="m ${who}">${t}</div>`);cbb.scrollTop=cbb.scrollHeight;}
+function ask(q){cin.value=q;send();}
+document.getElementById('cbi').addEventListener('submit',e=>{e.preventDefault();send();});
+function send(){const q=cin.value.trim();if(!q)return;addM(q,'user');cin.value='';
+  const t=document.createElement('div');t.className='typ';t.innerHTML='<i></i><i></i><i></i>';cbb.appendChild(t);cbb.scrollTop=cbb.scrollHeight;
+  setTimeout(()=>{t.remove();addM(reply(q),'bot');},700+Math.random()*400);}
+function reply(q){
+  if(/おすすめ|初心者|はじめ|何から|どれ/.test(q))return "初心者の方には『セダム 虹の玉』『グラプト 朧月』『エケベリア ローラ』がおすすめでございます🌱\n丈夫で育てやすく、葉挿しで増やす楽しみも。迷われましたら『はじめての多肉セット』をどうぞ。";
+  if(/水|みず|やり|頻度|あげ/.test(q))return "水やりは『土が完全に乾いてから2〜3日後にたっぷり』が基本でございます💧\n春秋は10日〜2週に1回、真夏・真冬は月1回ほど控えめに。受け皿の水は必ずお捨てください。";
+  if(/元気|しわ|しなび|枯れ|弱|ぶよ|溶け|黄|心配/.test(q))return "葉の状態をお教えください🌿\n・シワシワ→水不足のサインです。\n・透明でブヨブヨ→水のやりすぎ。土を乾かしてください。\n・下葉のみ枯れる→自然な代謝であればご心配いりません。";
+  if(/紅葉|色|赤|ピンク|発色/.test(q))return "紅葉のコツは『寒暖差・強い日光・水控えめ』の三つでございます🍂\n秋以降、日当たりの良い場所で水を減らすと、葉先が美しく色づきます。エケベリアや虹の玉が特にきれいです。";
+  if(/保証|枯れた|交換|返品|返金/.test(q))return "到着後7日以内の不着・枯損につきましては、お写真をお送りいただければ交換または返金にて対応いたします🤝\nご安心してお迎えくださいませ。";
+  if(/送料|配送|届|梱包|いつ|発送/.test(q))return "送料は全国一律¥500、3,000円以上で無料でございます🚚\n平日15時までのご注文で当日発送、2〜4日でお届け。一株ずつ丁寧に養生梱包しております。";
+  if(/虫|むし|カイガラ|わた|白|徒長|ひょろ/.test(q))return "白いフワフワはカイガラムシの可能性がございます🐛\n綿棒やピンセットで取り除き、風通しを良くしてください。ひょろ長く伸びる徒長は光不足のサインですので、明るい場所へ。";
+  if(/こんにち|よろ|hello|hi|ありがと/.test(q))return "いらっしゃいませ🌵 多肉植物のことも、ご注文のことも、何なりとお尋ねください。丁寧にご案内いたします。";
+  return "ご相談ありがとうございます🌿\nもう少しくわしくお聞かせいただけますか？（葉の状態・置き場所・水やりの頻度など）\n\n※本サンプルはキーワード応答です。本番ではClaude APIと連携し、お写真からの診断や自然な対話が可能になります。";
+}
+</script>
+</body>
+</html>

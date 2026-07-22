@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAI. Plants ｜ 多肉植物のお店（Sample1 やわらかキュート）</title>
+<style>
+  :root{
+    --mint:#5fd9c6; --mint-d:#39c3ad; --mint-l:#e8faf6;
+    --pink:#ff2d84; --pink-l:#ffe4f0;
+    --gray:#7a8383; --ink:#3f4a4a; --cream:#fcfbf7;
+    --shadow:0 10px 30px rgba(57,195,173,.15);
+    --radius:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .accent{color:var(--pink)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(252,251,247,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid #eef1f0}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.02em}
+  .logo .mark{width:38px;height:38px;border-radius:50%;background:var(--mint);display:grid;place-items:center;
+    color:#fff;font-size:18px;box-shadow:var(--shadow)}
+  .logo small{display:block;font-size:11px;color:var(--gray);font-weight:500;letter-spacing:.2em}
+  .menu{display:flex;gap:26px;font-size:14px;color:var(--gray);font-weight:600}
+  .menu a:hover{color:var(--pink)}
+  .cartbtn{background:var(--mint);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-size:13px;
+    font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow)}
+  .cartbtn:hover{background:var(--mint-d)}
+  @media(max-width:720px){.menu{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:70px 0 60px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.35;letter-spacing:.01em;margin-bottom:18px}
+  .hero p{font-size:16px;color:var(--gray);max-width:440px;margin-bottom:26px}
+  .hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{border:none;border-radius:999px;padding:15px 30px;font-weight:700;font-size:15px;cursor:pointer;
+    font-family:inherit;transition:.2s}
+  .btn-p{background:var(--pink);color:#fff;box-shadow:0 10px 24px rgba(255,45,132,.28)}
+  .btn-p:hover{transform:translateY(-2px)}
+  .btn-o{background:#fff;color:var(--mint-d);border:2px solid var(--mint)}
+  .btn-o:hover{background:var(--mint-l)}
+  .hero-card{background:#fff;border-radius:40px;box-shadow:var(--shadow);padding:34px;position:relative}
+  .hero-emoji{font-size:120px;text-align:center;line-height:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.08))}
+  .float{position:absolute;border-radius:50%;background:var(--mint-l);z-index:-1}
+  .f1{width:280px;height:280px;top:-60px;right:-40px;background:#dff7f2}
+  .f2{width:150px;height:150px;bottom:-30px;left:-30px;background:var(--pink-l)}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .tag{background:var(--mint-l);color:var(--mint-d);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
+
+  /* section title */
+  .sec{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head .kicker{display:inline-block;background:var(--pink-l);color:var(--pink);font-size:12px;font-weight:800;
+    letter-spacing:.15em;padding:6px 16px;border-radius:999px;margin-bottom:12px}
+  .sec-head h2{font-size:30px}
+  .sec-head p{color:var(--gray);margin-top:8px}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.05);
+    transition:.25s;cursor:pointer;position:relative}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card .ph{height:170px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#eafaf6,#fff)}
+  .card .body{padding:16px 18px 20px}
+  .card .cat{font-size:11px;color:var(--mint-d);font-weight:800;letter-spacing:.08em}
+  .card h3{font-size:16px;margin:4px 0 6px}
+  .card .desc{font-size:12.5px;color:var(--gray);min-height:38px}
+  .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .price{font-weight:800;font-size:18px}.price span{font-size:12px;color:var(--gray);font-weight:500}
+  .add{background:var(--mint);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;
+    cursor:pointer;display:grid;place-items:center}
+  .add:hover{background:var(--mint-d)}
+  .badge{position:absolute;top:12px;left:12px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;
+    padding:4px 10px;border-radius:999px}
+  .difficulty{display:inline-flex;gap:2px;font-size:11px;color:var(--gray)}
+
+  /* level filter */
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+  .chip{background:#fff;border:2px solid #eef1f0;color:var(--gray);border-radius:999px;padding:9px 18px;
+    font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+  .chip.active,.chip:hover{background:var(--mint);border-color:var(--mint);color:#fff}
+
+  /* tips */
+  .tips-wrap{background:var(--mint-l)}
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:820px){.tips{grid-template-columns:1fr}}
+  .tip{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .tip .ico{font-size:38px;margin-bottom:10px}
+  .tip h4{font-size:18px;margin-bottom:8px}
+  .tip p{font-size:14px;color:var(--gray)}
+
+  /* types comparison */
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.types{grid-template-columns:1fr}}
+  .type{border-radius:var(--radius);padding:26px;color:#fff;position:relative;overflow:hidden}
+  .type.spring{background:linear-gradient(135deg,#5fd9c6,#39c3ad)}
+  .type.summer{background:linear-gradient(135deg,#ffb347,#ff7e5f)}
+  .type.winter{background:linear-gradient(135deg,#7aa8ff,#5f78d9)}
+  .type h4{font-size:22px;margin-bottom:4px}
+  .type .season{font-size:12px;opacity:.9;font-weight:700;letter-spacing:.1em;margin-bottom:14px}
+  .type ul{list-style:none;font-size:13.5px}
+  .type li{padding:4px 0 4px 22px;position:relative}
+  .type li::before{content:"🌱";position:absolute;left:0}
+  .type .big{position:absolute;right:-10px;bottom:-20px;font-size:100px;opacity:.15}
+
+  /* AI banner */
+  .ai-banner{background:linear-gradient(120deg,#fff,#eafaf6);border-radius:34px;padding:44px;
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:var(--shadow)}
+  @media(max-width:720px){.ai-banner{grid-template-columns:1fr;text-align:center}}
+  .ai-banner h2{font-size:28px;margin-bottom:8px}
+  .ai-banner p{color:var(--gray);max-width:520px}
+
+  /* footer */
+  footer{background:#fff;border-top:1px solid #eef1f0;margin-top:40px;padding:40px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--gray);font-size:13px}
+  .foot .fmenu{display:flex;gap:20px}
+
+  /* AI chat widget */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:80;background:var(--pink);color:#fff;border:none;
+    border-radius:999px;padding:14px 20px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;
+    box-shadow:0 12px 28px rgba(255,45,132,.4);display:flex;align-items:center;gap:8px;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .chat{position:fixed;right:22px;bottom:22px;z-index:90;width:370px;max-width:calc(100vw - 24px);height:560px;
+    max-height:calc(100vh - 40px);background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.25);
+    display:none;flex-direction:column;overflow:hidden}
+  .chat.open{display:flex;animation:pop .25s ease}
+  @keyframes pop{from{transform:scale(.9);opacity:0}}
+  .chat-head{background:var(--mint);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:10px}
+  .chat-head .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
+  .chat-head b{font-size:15px}.chat-head small{display:block;font-size:11px;opacity:.9}
+  .chat-head .x{margin-left:auto;background:rgba(255,255,255,.25);border:none;color:#fff;width:30px;height:30px;
+    border-radius:50%;cursor:pointer;font-size:16px}
+  .chat-body{flex:1;overflow-y:auto;padding:18px;background:var(--cream);display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:82%;padding:11px 15px;border-radius:18px;font-size:14px;line-height:1.7;white-space:pre-wrap}
+  .msg.bot{background:#fff;border:1px solid #eef1f0;align-self:flex-start;border-bottom-left-radius:5px}
+  .msg.user{background:var(--mint);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 8px;background:var(--cream)}
+  .quick button{background:#fff;border:1.5px solid var(--mint);color:var(--mint-d);border-radius:999px;
+    padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .quick button:hover{background:var(--mint-l)}
+  .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid #eef1f0;background:#fff}
+  .chat-input input{flex:1;border:1.5px solid #eef1f0;border-radius:999px;padding:11px 16px;font-size:14px;
+    font-family:inherit;outline:none}
+  .chat-input input:focus{border-color:var(--mint)}
+  .chat-input button{background:var(--pink);border:none;color:#fff;width:44px;border-radius:50%;cursor:pointer;font-size:18px}
+  .typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px}
+  .typing span{width:8px;height:8px;border-radius:50%;background:#cdd;animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{50%{opacity:.3}}
+
+  /* cart toast */
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);z-index:100;
+    background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;
+    transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="mark">🌵</span>
+      <span>MAI. Plants<small>PLANTS FARM</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#shop">ショップ</a>
+      <a href="#types">種類のちがい</a>
+      <a href="#tips">育て方</a>
+      <a href="#ai">AIそうだん</a>
+    </nav>
+    <button class="cartbtn" onclick="openCart()">🛒 カート <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag" style="margin-bottom:14px;display:inline-block">🌿 農園から直接おとどけ</span>
+      <h1>今日から、<span class="accent">たにく</span>のある<br>やさしい暮らし。</h1>
+      <p>初心者さんも安心。ちいさな鉢からはじめる、あなただけの多肉ライフ。困ったときはAIがいつでも相談にのります。</p>
+      <div class="btns">
+        <button class="btn btn-p" onclick="scrollTo2('#shop')">お店をみる</button>
+        <button class="btn btn-o" onclick="openChat()">🤖 AIに相談する</button>
+      </div>
+      <div class="tags">
+        <span class="tag">送料全国一律 ¥500</span>
+        <span class="tag">3,000円以上で送料無料</span>
+        <span class="tag">育て方ガイド付き</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="f1 float"></div><div class="f2 float"></div>
+      <div class="hero-emoji">🪴</div>
+      <div style="text-align:center;margin-top:14px">
+        <div style="font-weight:800;font-size:18px">はじめての多肉セット</div>
+        <div style="color:var(--gray);font-size:13px">育てやすい3種＋ミニ鉢</div>
+        <div class="price" style="margin-top:8px">¥2,480<span> 税込</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">SHOP</span>
+      <h2>人気の多肉植物たち</h2>
+      <p>おうちに合う子を見つけてね。難易度でもえらべます 🌱</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">すべて</button>
+      <button class="chip" data-f="easy">かんたん🌱</button>
+      <button class="chip" data-f="normal">ふつう🌿</button>
+      <button class="chip" data-f="rare">レア✨</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="sec" id="types">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">TYPES</span>
+      <h2>多肉には「型」があります</h2>
+      <p>生育する季節で3タイプ。育てる子の型を知ると、お世話がぐっとラクに。</p>
+    </div>
+    <div class="types">
+      <div class="type spring">
+        <div class="season">SPRING / AUTUMN</div>
+        <h4>春秋型</h4>
+        <ul>
+          <li>エケベリア・セダム・グラプト</li>
+          <li>春と秋にぐんぐん育つ</li>
+          <li>初心者に一番おすすめ</li>
+          <li>夏と冬はお休みモード</li>
+        </ul>
+        <div class="big">🌸</div>
+      </div>
+      <div class="type summer">
+        <div class="season">SUMMER</div>
+        <h4>夏型</h4>
+        <ul>
+          <li>アガベ・カランコエ・アロエ</li>
+          <li>暑さに強くパワフル</li>
+          <li>冬は水を控えめに</li>
+          <li>日光大好きっ子</li>
+        </ul>
+        <div class="big">☀️</div>
+      </div>
+      <div class="type winter">
+        <div class="season">WINTER</div>
+        <h4>冬型</h4>
+        <ul>
+          <li>リトープス・コノフィツム</li>
+          <li>涼しい季節に成長</li>
+          <li>夏はしっかり休ませる</li>
+          <li>ぷっくり感がかわいい</li>
+        </ul>
+        <div class="big">❄️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-wrap">
+  <div class="sec wrap">
+    <div class="sec-head">
+      <span class="kicker">GROWING TIPS</span>
+      <h2>多肉の育て方・豆知識</h2>
+      <p>むずかしくありません。この3つだけ覚えればOK 🌷</p>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <div class="ico">💧</div>
+        <h4>水やりは「かわいてから」</h4>
+        <p>土が完全に乾いて2〜3日後にたっぷり。受け皿の水は捨てて。多くの失敗は「水のやりすぎ」。迷ったらあげない、が正解です。</p>
+      </div>
+      <div class="tip">
+        <div class="ico">☀️</div>
+        <h4>日当たりと風通し</h4>
+        <p>レースカーテン越しの明るい窓辺がベスト。真夏の直射は葉焼けの原因に。ときどき鉢を回して、まんべんなく光を。</p>
+      </div>
+      <div class="tip">
+        <div class="ico">🍂</div>
+        <h4>紅葉を楽しもう</h4>
+        <p>秋〜冬、寒暖差と日光で葉先が赤やピンクに色づきます。これが多肉の醍醐味。水を控えると発色がぐっと良くなります。</p>
+      </div>
+      <div class="tip">
+        <div class="ico">🌱</div>
+        <h4>葉挿しでふやせる</h4>
+        <p>とれた葉を土の上に置くだけ。数週間で赤ちゃん芽と根が出ます。セダムやグラプトはとくに簡単。増える喜びを体験して。</p>
+      </div>
+      <div class="tip">
+        <div class="ico">🪴</div>
+        <h4>鉢と土えらび</h4>
+        <p>底穴のある鉢＋多肉用の水はけの良い土が基本。100均の鉢でもOK。根が回ったら春か秋に植え替えを。</p>
+      </div>
+      <div class="tip">
+        <div class="ico">🐛</div>
+        <h4>虫・徒長に注意</h4>
+        <p>ひょろっと伸びる「徒長」は光不足のサイン。カイガラムシを見つけたら綿棒で除去。風通しが一番の予防です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI BANNER -->
+<section class="sec" id="ai">
+  <div class="wrap">
+    <div class="ai-banner">
+      <div>
+        <span class="kicker">AI CONCIERGE</span>
+        <h2>多肉のお悩み、AIに相談 🤖</h2>
+        <p>「元気がない」「水やりの頻度は？」「初心者におすすめは？」など、なんでも気軽に聞いてください。あなたの多肉ライフを24時間サポートします。</p>
+      </div>
+      <button class="btn btn-p" style="white-space:nowrap" onclick="openChat()">相談をはじめる →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="margin-bottom:8px"><span class="mark">🌵</span><span>MAI. Plants</span></div>
+      <div>© 2026 MAI. Plants – plants farm. すべての多肉に愛を。</div>
+    </div>
+    <div class="fmenu">
+      <a href="#shop">ショップ</a><a href="#tips">育て方</a><a href="#ai">AI相談</a><a href="#">お問い合わせ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CHAT -->
+<button class="fab" id="fab" onclick="openChat()">🤖 AIそうだん</button>
+<div class="chat" id="chat">
+  <div class="chat-head">
+    <div class="av">🌵</div>
+    <div><b>たにくコンシェルジュ</b><small>オンライン・なんでも聞いてね</small></div>
+    <button class="x" onclick="closeChat()">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatInput" placeholder="お悩みを入力…" autocomplete="off">
+    <button type="submit">➤</button>
+  </form>
+</div>
+
+<div class="toast" id="toast">カートに追加しました 🛒</div>
+
+<script>
+/* ---------- PRODUCT DATA ---------- */
+const PRODUCTS=[
+  {n:"エケベリア ローラ",cat:"エケベリア",emoji:"🌹",price:1280,lv:"easy",badge:"人気",d:"バラのようなロゼットが美しい定番。紅葉で桃色に。"},
+  {n:"セダム 虹の玉",cat:"セダム",emoji:"🍒",price:680,lv:"easy",badge:"初心者◎",d:"ぷちぷちの葉。秋に真っ赤に紅葉。葉挿しも簡単。"},
+  {n:"グラプト 朧月",cat:"グラプトペタルム",emoji:"🌙",price:780,lv:"easy",badge:"",d:"丈夫で増えやすい。ほったらかしでも育つ強さ。"},
+  {n:"ハオルチア 玉扇",cat:"ハオルチア",emoji:"🪟",price:2480,lv:"rare",badge:"レア",d:"半透明の窓が幻想的。室内の明るい日陰向き。"},
+  {n:"火祭り",cat:"クラッスラ",emoji:"🔥",price:880,lv:"normal",badge:"",d:"冬に燃えるような真紅に。日光でよく発色。"},
+  {n:"月兎耳",cat:"カランコエ",emoji:"🐰",price:980,lv:"normal",badge:"もふもふ",d:"うさ耳のような産毛の葉がキュート。夏型。"},
+  {n:"リトープス 数種",cat:"リトープス",emoji:"🪨",price:1580,lv:"rare",badge:"生きた宝石",d:"石そっくりの冬型。脱皮する不思議な多肉。"},
+  {n:"熊童子",cat:"コチレドン",emoji:"🐻",price:1180,lv:"normal",badge:"",d:"くまの手のような葉。爪の赤がチャームポイント。"},
+  {n:"はじめての多肉セット",cat:"セット",emoji:"🎁",price:2480,lv:"easy",badge:"送料無料",d:"育てやすい3種＋ミニ鉢＋ガイド付き。ギフトにも。"},
+  {n:"パキラ…ではなく碧魚連",cat:"レア多肉",emoji:"💎",price:1980,lv:"rare",badge:"",d:"つぶつぶの葉がユニーク。コレクター人気の一株。"},
+  {n:"ミニ鉢 3個セット",cat:"鉢・雑貨",emoji:"🪴",price:990,lv:"easy",badge:"",d:"多肉にぴったりの底穴付きミニ鉢。パステル3色。"},
+  {n:"多肉用ブレンド培養土",cat:"鉢・雑貨",emoji:"🟫",price:750,lv:"easy",badge:"",d:"水はけ抜群の専用土。植え替え・寄せ植えに。"},
+];
+
+let cart=0;
+const grid=document.getElementById('grid');
+function render(f='all'){
+  grid.innerHTML='';
+  PRODUCTS.filter(p=>f==='all'||p.lv===f).forEach(p=>{
+    const stars=p.lv==='easy'?'★☆☆':p.lv==='normal'?'★★☆':'★★★';
+    grid.insertAdjacentHTML('beforeend',`
+      <div class="card">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:''}
+        <div class="ph">${p.emoji}</div>
+        <div class="body">
+          <div class="cat">${p.cat}</div>
+          <h3>${p.n}</h3>
+          <div class="desc">${p.d}</div>
+          <div class="difficulty">難易度 ${stars}</div>
+          <div class="row">
+            <div class="price">¥${p.price.toLocaleString()}<span> 税込</span></div>
+            <button class="add" onclick="addCart(event)">＋</button>
+          </div>
+        </div>
+      </div>`);
+  });
+}
+render();
+
+document.getElementById('filters').addEventListener('click',e=>{
+  if(!e.target.dataset.f)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  render(e.target.dataset.f);
+});
+
+function addCart(e){e.stopPropagation();cart++;document.getElementById('cartCount').textContent=cart;toast('カートに追加しました 🛒');}
+function openCart(){toast(cart?`カートに ${cart}点 入っています 🛒`:'カートは空です 🌱');}
+function scrollTo2(s){document.querySelector(s).scrollIntoView({behavior:'smooth'});}
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* ---------- AI CHAT (キーワード応答モック) ---------- */
+const chat=document.getElementById('chat'),fab=document.getElementById('fab'),
+      body=document.getElementById('chatBody'),input=document.getElementById('chatInput');
+const QUICKS=["初心者におすすめは？","水やりの頻度は？","元気がなくて心配…","紅葉させたい","虫がついた！"];
+let greeted=false;
+
+function openChat(){chat.classList.add('open');fab.style.display='none';
+  if(!greeted){greeted=true;botSay("こんにちは！たにくコンシェルジュです🌵\nあなたの多肉のお悩み、なんでも聞いてくださいね。下のボタンからも選べます😊");renderQuick();}
+  setTimeout(()=>input.focus(),300);}
+function closeChat(){chat.classList.remove('open');fab.style.display='flex';}
+function renderQuick(){document.getElementById('quick').innerHTML=QUICKS.map(q=>`<button onclick="ask('${q}')">${q}</button>`).join('');}
+function add(text,who){body.insertAdjacentHTML('beforeend',`<div class="msg ${who}">${text}</div>`);body.scrollTop=body.scrollHeight;}
+function botSay(t){add(t,'bot');}
+function ask(q){input.value=q;send();}
+
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();send();});
+function send(){
+  const q=input.value.trim();if(!q)return;
+  add(q,'user');input.value='';
+  const typing=document.createElement('div');typing.className='typing';typing.innerHTML='<span></span><span></span><span></span>';
+  body.appendChild(typing);body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{typing.remove();botSay(reply(q));},700+Math.random()*500);
+}
+function reply(q){
+  const t=q.toLowerCase();
+  if(/おすすめ|初心者|はじめ|何から|どれ/.test(q))
+    return "初心者さんには『セダム 虹の玉』『グラプト 朧月』『エケベリア ローラ』がおすすめ🌱\n丈夫で育てやすく、葉挿しで増やす楽しみも味わえます。迷ったら『はじめての多肉セット』が◎";
+  if(/水|みず|やり|頻度|あげ/.test(q))
+    return "水やりの基本は『土が完全に乾いてから2〜3日後にたっぷり』💧\n春秋は10日〜2週に1回、真夏と真冬は月1回ほど控えめに。受け皿の水は必ず捨ててくださいね。";
+  if(/元気|しわ|しなび|枯れ|弱|ぶよ|溶け|黄色|心配/.test(q))
+    return "葉のようすを教えてください🌿\n・葉がシワシワ→水不足のサイン。たっぷりお水を。\n・葉が透明〜ブヨブヨ→水のやりすぎ。土を乾かして。\n・下葉が枯れる→自然な代謝なら心配なしです😊";
+  if(/紅葉|色|赤|ピンク|発色/.test(q))
+    return "紅葉のコツは『寒暖差・強い日光・水控えめ』の3つ🍂\n秋以降、日当たりの良い場所で管理し、水を減らすと葉先が赤やピンクに。エケベリアや虹の玉がきれいに色づきます✨";
+  if(/虫|むし|カイガラ|わた|白い|アブラ/.test(q))
+    return "白いフワフワはカイガラムシかも🐛\n綿棒やピンセットで取り除き、風通しを良くしてください。数が多いときは薬剤を。予防には『風通し』が一番効果的です。";
+  if(/徒長|ひょろ|伸び/.test(q))
+    return "ひょろっと伸びる『徒長』は日光不足のサインです☀️\nより明るい場所へ移動を。伸びすぎた部分は仕立て直し（カット→乾かして挿す）でリセットできますよ🌱";
+  if(/植え替え|鉢|土/.test(q))
+    return "植え替えは成長期の春か秋がベスト🪴\n根が鉢底から出たり、2年ほど経ったら合図。底穴のある鉢＋水はけの良い多肉用の土を使ってくださいね。";
+  if(/寄せ植え|レイアウト|飾/.test(q))
+    return "寄せ植えは同じ『型』（春秋型など）の子を組み合わせると管理がラクです🌸\n高さ・色・葉の形に変化をつけると立体感が出ますよ。ミニ鉢セットもおすすめ！";
+  if(/送料|配送|届|梱包/.test(q))
+    return "送料は全国一律¥500、3,000円以上のお買い上げで無料です🚚\n多肉は丁寧に養生してお届け。育て方ガイドも同梱しています😊";
+  if(/こんにち|はじめ|よろ|hello|hi|ありがと/.test(q))
+    return "こんにちは！🌵 多肉のことなら何でも聞いてくださいね。育て方・種類選び・トラブル相談、ぜんぶおまかせください😊";
+  return "なるほど、そのお悩みですね🌿\nもう少しくわしく教えてもらえますか？（例：葉の状態、置き場所、水やりの頻度など）\n『初心者におすすめ』『水やり』『元気がない』などのボタンからも選べますよ😊\n\n※このAIはサンプルです。本番ではClaude APIと連携し、より的確なアドバイスが可能になります。";
+}
+</script>
+</body>
+</html>
